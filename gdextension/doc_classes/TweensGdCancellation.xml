@@ -23,7 +23,7 @@
 		</method>
 	</methods>
 	<members>
-		<member name="is_cancelled" type="bool" setter="" getter="is_cancelled" default="false">
+		<member name="is_cancelled" type="bool" setter="" getter="get_cancelled" default="false">
 			True after [method cancel] has been called. Tokens cannot be reset.
 		</member>
 	</members>

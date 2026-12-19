@@ -71,13 +71,13 @@
 		<member name="error" type="String" setter="" getter="get_error">
 			Failure message, or an empty string. C# uses an Exception or null.
 		</member>
-		<member name="is_paused" type="bool" setter="set_paused" getter="is_paused">
+		<member name="is_paused" type="bool" setter="set_paused" getter="get_paused">
 			Explicit playback pause. Owner and scene pause modes apply separately.
 		</member>
-		<member name="is_settled" type="bool" setter="" getter="is_settled">
+		<member name="is_settled" type="bool" setter="" getter="get_settled">
 			True once playback and all terminal callbacks finished. Late awaits return immediately.
 		</member>
-		<member name="is_terminal" type="bool" setter="" getter="is_terminal">
+		<member name="is_terminal" type="bool" setter="" getter="get_terminal">
 			True once playback completed, was cancelled, or faulted. Terminal callbacks may still be running.
 		</member>
 		<member name="progress" type="float" setter="" getter="get_progress">

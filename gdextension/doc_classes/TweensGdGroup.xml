@@ -86,13 +86,13 @@
 		<member name="errors" type="String[]" setter="" getter="get_errors">
 			Individual member failure messages, in settlement order. Empty when no member failed.
 		</member>
-		<member name="is_paused" type="bool" setter="set_paused" getter="is_paused">
+		<member name="is_paused" type="bool" setter="set_paused" getter="get_paused">
 			True when at least one member is active and every active member is explicitly paused.
 		</member>
-		<member name="is_settled" type="bool" setter="" getter="is_settled">
+		<member name="is_settled" type="bool" setter="" getter="get_settled">
 			True after every member has settled; equivalent to [member is_terminal] for a group.
 		</member>
-		<member name="is_terminal" type="bool" setter="" getter="is_terminal">
+		<member name="is_terminal" type="bool" setter="" getter="get_terminal">
 			True after every member has settled.
 		</member>
 		<member name="members" type="TweensGdHandle[]" setter="" getter="get_members">

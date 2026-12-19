@@ -12,9 +12,9 @@ namespace godot {
 using namespace tweens;
 
 void TweensGdCancellation::_bind_methods() {
-	ClassDB::bind_method(D_METHOD("is_cancelled"), &TweensGdCancellation::is_cancelled);
+	ClassDB::bind_method(D_METHOD("get_cancelled"), &TweensGdCancellation::is_cancelled);
 	ClassDB::bind_method(D_METHOD("cancel"), &TweensGdCancellation::cancel);
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_cancelled"), "", "is_cancelled");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_cancelled"), "", "get_cancelled");
 	ADD_SIGNAL(MethodInfo("cancelled"));
 }
 

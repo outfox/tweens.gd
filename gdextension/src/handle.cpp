@@ -27,9 +27,9 @@ void TweensGdHandle::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_end"), &TweensGdHandle::get_end);
 	ClassDB::bind_method(D_METHOD("get_value"), &TweensGdHandle::get_value);
 	ClassDB::bind_method(D_METHOD("get_progress"), &TweensGdHandle::get_progress);
-	ClassDB::bind_method(D_METHOD("is_terminal"), &TweensGdHandle::is_terminal);
-	ClassDB::bind_method(D_METHOD("is_settled"), &TweensGdHandle::is_settled);
-	ClassDB::bind_method(D_METHOD("is_paused"), &TweensGdHandle::is_paused);
+	ClassDB::bind_method(D_METHOD("get_terminal"), &TweensGdHandle::is_terminal);
+	ClassDB::bind_method(D_METHOD("get_settled"), &TweensGdHandle::is_settled);
+	ClassDB::bind_method(D_METHOD("get_paused"), &TweensGdHandle::is_paused);
 	ClassDB::bind_method(D_METHOD("set_paused", "paused"), &TweensGdHandle::set_paused);
 	ClassDB::bind_method(D_METHOD("pause"), &TweensGdHandle::pause);
 	ClassDB::bind_method(D_METHOD("resume"), &TweensGdHandle::resume);
@@ -43,9 +43,9 @@ void TweensGdHandle::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::NIL, "end", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_NIL_IS_VARIANT), "", "get_end");
 	ADD_PROPERTY(PropertyInfo(Variant::NIL, "value", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_NIL_IS_VARIANT), "", "get_value");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "progress"), "", "get_progress");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_terminal"), "", "is_terminal");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_settled"), "", "is_settled");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_paused"), "set_paused", "is_paused");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_terminal"), "", "get_terminal");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_settled"), "", "get_settled");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_paused"), "set_paused", "get_paused");
 
 	ADD_SIGNAL(MethodInfo("ended", PropertyInfo(Variant::INT, "reason")));
 }

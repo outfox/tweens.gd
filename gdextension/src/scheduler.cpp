@@ -30,11 +30,11 @@ void TweensGdScheduler::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("dispose"), &TweensGdScheduler::dispose);
 	ClassDB::bind_method(D_METHOD("get_last_error"), &TweensGdScheduler::get_last_error);
 	ClassDB::bind_method(D_METHOD("get_active_count"), &TweensGdScheduler::get_active_count);
-	ClassDB::bind_method(D_METHOD("is_disposed"), &TweensGdScheduler::is_disposed);
+	ClassDB::bind_method(D_METHOD("get_disposed"), &TweensGdScheduler::is_disposed);
 	ClassDB::bind_method(D_METHOD("add_chain", "target", "definitions", "owner", "options"), &TweensGdScheduler::add_chain, DEFVAL(Variant()), DEFVAL(Ref<TweensGdPlaybackOptions>()));
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "last_error"), "", "get_last_error");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "active_count"), "", "get_active_count");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_disposed"), "", "is_disposed");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_disposed"), "", "get_disposed");
 	ADD_SIGNAL(MethodInfo("error_reported", PropertyInfo(Variant::STRING, "message")));
 }
 

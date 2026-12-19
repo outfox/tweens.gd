@@ -76,13 +76,13 @@
 		<member name="errors" type="String[]" setter="" getter="get_errors">
 			A copy of individual leaf diagnostics.
 		</member>
-		<member name="is_paused" type="bool" setter="" getter="is_paused">
+		<member name="is_paused" type="bool" setter="" getter="get_paused">
 			Explicit root pause.
 		</member>
-		<member name="is_settled" type="bool" setter="" getter="is_settled">
+		<member name="is_settled" type="bool" setter="" getter="get_settled">
 			True after all callbacks and cleanup.
 		</member>
-		<member name="is_terminal" type="bool" setter="" getter="is_terminal">
+		<member name="is_terminal" type="bool" setter="" getter="get_terminal">
 			True when stopped.
 		</member>
 		<member name="pending_count" type="int" setter="" getter="get_pending_count">

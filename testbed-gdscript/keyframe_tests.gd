@@ -258,7 +258,7 @@ func _playback(suite: Suite) -> void:
 	suite.check(a.position.x == 6 and b.position.x == 10, "batch pause is independent")
 	first.resume()
 	scheduler.update(0.75)
-	suite.check(first.is_terminal() and second.is_terminal() and a.position.x == 20, "reused batches finish")
+	suite.check(first.is_terminal and second.is_terminal and a.position.x == 20, "reused batches finish")
 	var arrays := T.keyframes({"position": [Vector2.ZERO, Vector2(10, 20)], "scale": [1, 2], "modulate": [Color.RED, Color(0, 0, 0, 0)]})
 	arrays.options.ping_pong = true
 	arrays.options.delay = 0.5
@@ -267,10 +267,10 @@ func _playback(suite: Suite) -> void:
 	suite.check(a.position == Vector2(5, 10) and a.scale == Vector2(1.5, 1.5), "array channels share timing")
 	suite.check(_close(a.modulate, Color(1, 0, 0, 0.5)), "keyframes default to premultiplied OKLab")
 	scheduler.update(1.5)
-	suite.check(a.position == Vector2.ZERO and group.is_terminal(), "ping pong returns to first key")
+	suite.check(a.position == Vector2.ZERO and group.is_terminal, "ping pong returns to first key")
 	var again := definition.play_on(scheduler, a)
 	again.cancel()
-	suite.check(again.is_terminal(), "batch cancellation settles all channels")
+	suite.check(again.is_terminal, "batch cancellation settles all channels")
 	a.free()
 	b.free()
 
@@ -285,10 +285,10 @@ func _validation(suite: Suite) -> void:
 	for path: String in ["missing", "position:z", "material:resource_name", "position:"]:
 		var invalid := T.keyframes({"x": [0, 10], path: [0, 1]})
 		var rejected := invalid.play_on(scheduler, target)
-		suite.check(rejected.is_terminal() and rejected.completion_reason == T.Reason.FAILED, "invalid binding rejects entire batch: " + path)
+		suite.check(rejected.is_terminal and rejected.completion_reason == T.Reason.FAILED, "invalid binding rejects entire batch: " + path)
 		suite.check(scheduler.active_count == 0 and target.position == Vector2.ZERO, "invalid batch starts nothing")
 	var endpoints := T.keyframes({"x": [0, 1]})
 	endpoints.options.to_value = 2
 	suite.check(not endpoints.validate().is_empty(), "keyframes reject external endpoints")
-	suite.check(T.keyframes({"x": [0, 1]}).play_on(null, target).is_terminal(), "missing scheduler is rejected")
+	suite.check(T.keyframes({"x": [0, 1]}).play_on(null, target).is_terminal, "missing scheduler is rejected")
 	target.free()

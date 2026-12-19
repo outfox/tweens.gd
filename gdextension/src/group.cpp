@@ -90,13 +90,13 @@ void TweensGdGroup::_bind_methods() {
 	ClassDB::bind_static_method("TweensGdGroup", D_METHOD("rejected", "message"), &TweensGdGroup::rejected);
 	ClassDB::bind_static_method("TweensGdGroup", D_METHOD("of", "tweens"), &TweensGdGroup::of);
 	ClassDB::bind_method(D_METHOD("get_members"), &TweensGdGroup::get_members);
-	ClassDB::bind_method(D_METHOD("is_settled"), &TweensGdGroup::is_settled);
-	ClassDB::bind_method(D_METHOD("is_terminal"), &TweensGdGroup::is_settled);
+	ClassDB::bind_method(D_METHOD("get_settled"), &TweensGdGroup::is_settled);
+	ClassDB::bind_method(D_METHOD("get_terminal"), &TweensGdGroup::is_settled);
 	ClassDB::bind_method(D_METHOD("get_completion_reason"), &TweensGdGroup::get_completion_reason);
 	ClassDB::bind_method(D_METHOD("get_end"), &TweensGdGroup::get_end);
 	ClassDB::bind_method(D_METHOD("get_error"), &TweensGdGroup::get_error);
 	ClassDB::bind_method(D_METHOD("get_errors"), &TweensGdGroup::get_errors);
-	ClassDB::bind_method(D_METHOD("is_paused"), &TweensGdGroup::is_paused);
+	ClassDB::bind_method(D_METHOD("get_paused"), &TweensGdGroup::is_paused);
 	ClassDB::bind_method(D_METHOD("set_paused", "paused"), &TweensGdGroup::set_paused);
 	ClassDB::bind_method(D_METHOD("_get_watcher"), &TweensGdGroup::get_watcher);
 	ClassDB::bind_method(D_METHOD("pause"), &TweensGdGroup::pause);
@@ -105,13 +105,13 @@ void TweensGdGroup::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("wait", "cancellation"), &TweensGdGroup::wait, DEFVAL(Variant()));
 
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "members", PROPERTY_HINT_ARRAY_TYPE, "TweensGdHandle"), "", "get_members");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_terminal"), "", "is_terminal");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_settled"), "", "is_settled");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_terminal"), "", "get_terminal");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_settled"), "", "get_settled");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "completion_reason"), "", "get_completion_reason");
 	ADD_PROPERTY(PropertyInfo(Variant::NIL, "end", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_NIL_IS_VARIANT), "", "get_end");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "error"), "", "get_error");
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "errors", PROPERTY_HINT_ARRAY_TYPE, "String"), "", "get_errors");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_paused"), "set_paused", "is_paused");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_paused"), "set_paused", "get_paused");
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "_watcher", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE, "TweensGdGroupWatcher"), "",
 			"_get_watcher");
 

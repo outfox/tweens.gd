@@ -86,7 +86,7 @@
 		<member name="active_count" type="int" setter="" getter="get_active_count" default="0">
 			Number of unfinished tweens, including paused tweens.
 		</member>
-		<member name="is_disposed" type="bool" setter="" getter="is_disposed" default="false">
+		<member name="is_disposed" type="bool" setter="" getter="get_disposed" default="false">
 			True after [method dispose]. New starts are rejected.
 		</member>
 		<member name="last_error" type="String" setter="" getter="get_last_error" default="&quot;&quot;">

@@ -23,12 +23,12 @@ void TweensGdChain::_bind_methods() {
 #undef INSPECT
 	ClassDB::bind_method(D_METHOD("get_end"), &TweensGdChain::get_end);
 	ADD_PROPERTY(PropertyInfo(Variant::NIL, "end", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_NIL_IS_VARIANT), "", "get_end");
-	ClassDB::bind_method(D_METHOD("is_terminal"), &TweensGdChain::is_terminal);
-	ClassDB::bind_method(D_METHOD("is_settled"), &TweensGdChain::is_settled);
-	ClassDB::bind_method(D_METHOD("is_paused"), &TweensGdChain::is_paused);
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_terminal"), "", "is_terminal");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_settled"), "", "is_settled");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_paused"), "", "is_paused");
+	ClassDB::bind_method(D_METHOD("get_terminal"), &TweensGdChain::is_terminal);
+	ClassDB::bind_method(D_METHOD("get_settled"), &TweensGdChain::is_settled);
+	ClassDB::bind_method(D_METHOD("get_paused"), &TweensGdChain::is_paused);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_terminal"), "", "get_terminal");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_settled"), "", "get_settled");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_paused"), "", "get_paused");
 	ClassDB::bind_method(D_METHOD("pause"), &TweensGdChain::pause);
 	ClassDB::bind_method(D_METHOD("resume"), &TweensGdChain::resume);
 	ClassDB::bind_method(D_METHOD("cancel"), &TweensGdChain::cancel);
