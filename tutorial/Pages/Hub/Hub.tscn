@@ -47,17 +47,17 @@ theme_override_constants/separation = 12
 [node name="Eyebrow" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"EyebrowLabel"
-text = "LEARN"
+text = "TWEENS.GD"
 
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Tutorial"
+text = "Animate a sprite in Godot"
 
 [node name="Lead" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"LeadLabel"
-text = "Learn tweens.gd in five short steps, in C# or GDScript."
+text = "Choose a language, then open a lesson. You can switch languages at any time to compare the code."
 autowrap_mode = 3
 
 [node name="DoorsGap" type="Control" parent="Scroll/Margin/Column/Content"]
@@ -92,7 +92,7 @@ theme_override_constants/separation = 6
 [node name="Name" type="Label" parent="Scroll/Margin/Column/Content/Doors/CSharpDoor/Row/Copy"]
 layout_mode = 2
 theme_type_variation = &"DoorTitle"
-text = "Start with C#"
+text = "C#"
 
 [node name="Requirements" type="Label" parent="Scroll/Margin/Column/Content/Doors/CSharpDoor/Row/Copy"]
 layout_mode = 2
@@ -130,7 +130,7 @@ theme_override_constants/separation = 6
 [node name="Name" type="Label" parent="Scroll/Margin/Column/Content/Doors/GDScriptDoor/Row/Copy"]
 layout_mode = 2
 theme_type_variation = &"DoorTitle"
-text = "Start with GDScript"
+text = "GDScript"
 
 [node name="Requirements" type="Label" parent="Scroll/Margin/Column/Content/Doors/GDScriptDoor/Row/Copy"]
 layout_mode = 2
@@ -230,7 +230,7 @@ script = ExtResource("7_speechbubble")
 [node name="Text" type="Label" parent="Scroll/Margin/Column/Content/Path/Bubble"]
 layout_mode = 2
 theme_type_variation = &"BubbleLabel"
-text = "Oh my, so much ferret left, yet we're finished already?"
+text = "Switch languages to see the same lesson in both."
 custom_minimum_size = Vector2(232, 0)
 autowrap_mode = 3
 
@@ -246,7 +246,7 @@ mouse_filter = 2
 [node name="GoodToGo" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Good to go?"
+text = "More ways to animate"
 
 [node name="Cards" type="GridContainer" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -256,24 +256,24 @@ theme_override_constants/v_separation = 16
 
 [node name="ShapeMotion" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("9_linkcard")]
 layout_mode = 2
-Title = "Shape motion"
-Description = "Choose an ease or add an effect."
+Title = "Easing curves"
+Description = "See how the speed changes during a tween."
 Path = "/easings/"
 
 [node name="CombineMotions" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("9_linkcard")]
 layout_mode = 2
-Title = "Combine motions"
-Description = "Play sequences and parallel animations."
+Title = "Sequences"
+Description = "Play tweens together or one after another."
 Path = "/{lang}/sequences/"
 
 [node name="LoopMotion" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("9_linkcard")]
 layout_mode = 2
-Title = "Loop a motion"
-Description = "Add ping-pong, repeats, and delays."
+Title = "Loops"
+Description = "Repeat a tween or play it back and forth."
 Path = "/{lang}/loops/"
 
 [node name="LookUpApi" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("9_linkcard")]
 layout_mode = 2
-Title = "Look up an API"
-Description = "Find members and property adapters."
+Title = "API reference"
+Description = "Look up methods and properties."
 Path = "/{lang}/api/"

@@ -77,7 +77,7 @@ text = "STEP 3 OF 5"
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Reuse a Definition"
+text = "Reuse a tween definition"
 
 [node name="Lead" type="RichTextLabel" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -87,7 +87,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "A definition is a motion you can start on any compatible node, as often as you like."
+Markdown = "A tween definition stores the settings for a motion. These five icons use the same hop, each with its own start delay."
 
 [node name="SceneLink" parent="Scroll/Margin/Column/Content" instance=ExtResource("scene_link")]
 
@@ -154,7 +154,7 @@ theme_override_colors/font_color = Color(0.933, 0.957, 0.98, 1)
 [node name="Hint" type="Label" parent="Scroll/Margin/Column/Content/Demo/Margin/Layout/Controls/HeightField/Legend"]
 layout_mode = 2
 theme_type_variation = &"FieldLabel"
-text = "on the definition"
+text = "for all icons"
 size_flags_horizontal = 3
 
 [node name="HeightValue" type="Label" parent="Scroll/Margin/Column/Content/Demo/Margin/Layout/Controls/HeightField/Legend"]
@@ -198,7 +198,7 @@ theme_override_colors/font_color = Color(0.933, 0.957, 0.98, 1)
 [node name="Hint" type="Label" parent="Scroll/Margin/Column/Content/Demo/Margin/Layout/Controls/StaggerField/Legend"]
 layout_mode = 2
 theme_type_variation = &"FieldLabel"
-text = "on each copy"
+text = "between starts"
 size_flags_horizontal = 3
 
 [node name="StaggerValue" type="Label" parent="Scroll/Margin/Column/Content/Demo/Margin/Layout/Controls/StaggerField/Legend"]
@@ -220,7 +220,7 @@ theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_Stagger
 [node name="Note" type="Label" parent="Scroll/Margin/Column/Content/Demo/Margin/Layout"]
 layout_mode = 2
 theme_type_variation = &"CaptionLabel"
-text = "Changes apply from the next wave. Each start snapshots its definition, so icons in the air keep theirs."
+text = "Set Stagger to zero to make the icons hop together. Each wave keeps its starting settings, so changes apply to the next wave."
 autowrap_mode = 3
 
 [node name="SectionGap" type="Control" parent="Scroll/Margin/Column/Content"]
@@ -231,7 +231,7 @@ mouse_filter = 2
 [node name="ScriptingIt" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Scripting it"
+text = "Make a wave in your own scene"
 
 [node name="Instructions" type="RichTextLabel" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -240,7 +240,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "In a 2D scene, drag `icon.svg` into the viewport a few times, side by side. Attach this script to the scene's root `Node2D` and run it."
+Markdown = "1. Create a 2D scene with a `Node2D` root.\n2. Drag `icon.svg` into the viewport several times to place the sprites side by side.\n3. Attach this script to the root node.\n4. Run the scene to see one wave."
 
 [node name="Moves" type="Container" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -279,7 +279,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Define once.** `hop` lifts a node 80 pixels (negative y is up) and drops it back. `By` is relative, so each icon hops from where it stands."
+Markdown = "`By` moves each icon relative to its starting position. A negative Y offset moves it up. `PingPong` brings it back down."
 
 [node name="Note2" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/CSharpNotes"]
 layout_mode = 2
@@ -302,7 +302,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Find the nodes.** Every `Node2D` child of this node."
+Markdown = "`GetChildren()` lists the root's children. `OfType<Node2D>()` keeps the 2D nodes, including the sprites."
 
 [node name="Note3" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/CSharpNotes"]
 layout_mode = 2
@@ -325,7 +325,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Start a copy on each.** `with` copies `hop` with a new `Delay`; `hop` itself stays unchanged."
+Markdown = "`with` copies `hop` and changes the delay. With `Stagger` set to 0.2 seconds, the first three icons start at 0, 0.2 and 0.4 seconds."
 
 [node name="Note4" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/CSharpNotes"]
 layout_mode = 2
@@ -348,7 +348,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Tune it.** The sliders above set `Height` and `Stagger`, as the Inspector would."
+Markdown = "Set `Height` and `Stagger` in the Inspector to try the same changes as the sliders above."
 
 [node name="GDScriptNotes" type="VBoxContainer" parent="Scroll/Margin/Column/Content/Moves" groups=["gdscript"]]
 layout_mode = 2
@@ -376,7 +376,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Define once.** `hop` lifts a node 80 pixels (negative y is up) and drops it back. `by_value` is relative, so each icon hops from where it stands."
+Markdown = "`by_value` moves each icon relative to its starting position. A negative Y offset moves it up. `ping_pong` brings it back down."
 
 [node name="Note2" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/GDScriptNotes"]
 layout_mode = 2
@@ -399,7 +399,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Find the nodes.** Every child of this node."
+Markdown = "`get_children()` lists all the root's children. In this scene, each child is an icon."
 
 [node name="Note3" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/GDScriptNotes"]
 layout_mode = 2
@@ -422,7 +422,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Start a copy on each.** `with_delay()` copies `hop` with a new delay; `hop` itself stays unchanged."
+Markdown = "`with_delay()` copies `hop` and changes the delay. With `stagger` set to 0.2 seconds, the first three icons start at 0, 0.2 and 0.4 seconds."
 
 [node name="Note4" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/GDScriptNotes"]
 layout_mode = 2
@@ -445,7 +445,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Tune it.** The sliders above set `height` and `stagger`, as the Inspector would."
+Markdown = "Set `height` and `stagger` in the Inspector to try the same changes as the sliders above."
 
 [node name="MoreGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 4)
@@ -455,7 +455,7 @@ mouse_filter = 2
 [node name="More" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SubsectionLabel"
-text = "Would you like to know more?"
+text = "More about definitions"
 
 [node name="Cards" type="HBoxContainer" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -463,14 +463,14 @@ theme_override_constants/separation = 16
 
 [node name="Anatomy" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("10_linkcard")]
 layout_mode = 2
-Title = "Anatomy"
-Description = "Every field a definition can set."
+Title = "Definition settings"
+Description = "Look up the fields you can set on a tween."
 Path = "/{lang}/anatomy/"
 
 [node name="Variations" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("10_linkcard")]
 layout_mode = 2
 Title = "Variations"
-Description = "Scale or shift a copy relative to the original."
+Description = "Adjust a copy relative to the original."
 Path = "/{lang}/variations/"
 
 [node name="KeepCSharp" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
@@ -484,7 +484,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/KeepCSharp/Body"]
 layout_mode = 2
 theme_type_variation = &"NoteTitle"
-text = "Keep reusable motion nearby"
+text = "Share a definition across scenes"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/KeepCSharp/Body"]
 layout_mode = 2
@@ -493,7 +493,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Put shared definitions in `static readonly` fields of one class, a motion theme for your whole project. Definitions are readonly record structs, so a shared one never changes."
+Markdown = "Store the definition in a `static readonly` field. Each scene can use `with` to change settings on a copy without changing the shared definition."
 
 [node name="KeepGDScript" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -506,7 +506,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/KeepGDScript/Body"]
 layout_mode = 2
 theme_type_variation = &"NoteTitle"
-text = "Keep reusable motion nearby"
+text = "Share a definition across scenes"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/KeepGDScript/Body"]
 layout_mode = 2
@@ -515,7 +515,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Put shared definitions in `static var`s of one class, a motion theme for your whole project. Treat them as read-only and start `with_*()` copies."
+Markdown = "Store the definition in a `static var` on a shared class. Other scripts can change its fields, so use methods like `with_delay()` to make a copy for each variation."
 
 [node name="FooterGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 16)

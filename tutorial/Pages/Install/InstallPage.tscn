@@ -61,7 +61,7 @@ text = "STEP 1 OF 5"
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Install"
+text = "Install tweens.gd"
 
 [node name="LeadCSharp" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -71,7 +71,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Take the addon for C# and GDScript, or NuGet for C# alone."
+Markdown = "This tutorial already includes tweens.gd. For your own Godot 4.7.2 .NET project, choose one of the options below."
 
 [node name="LeadGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -81,7 +81,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "One addon for Godot 4.7.2, with its native extension built in. No .NET needed."
+Markdown = "This tutorial already includes tweens.gd. For your own Godot 4.7.2 project, download the addon from either source. It includes the native extension and works without .NET."
 
 [node name="ChooseGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 8)
@@ -91,7 +91,7 @@ mouse_filter = 2
 [node name="Choose" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Choose an install"
+text = "Choose one source"
 
 [node name="Cards" type="HBoxContainer" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -132,7 +132,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The addon, for C# and GDScript."
+Markdown = "Use the addon for both C# and GDScript."
 
 [node name="Steps" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Cards/Store/Body"]
 layout_mode = 2
@@ -141,7 +141,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "1. Download it from the [Godot Asset Store](https://store.godotengine.org/asset/outfox/tweens/).\n2. Unpack the whole `addons/tweens_gd/` folder into your project root."
+Markdown = "1. Download the addon from the [Godot Asset Store](https://store.godotengine.org/asset/outfox/tweens/).\n2. Extract the entire `addons/tweens_gd/` folder into your project root, next to `project.godot`."
 
 [node name="NuGet" type="PanelContainer" parent="Scroll/Margin/Column/Content/Cards" groups=["csharp"]]
 layout_mode = 2
@@ -178,7 +178,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The C# library alone."
+Markdown = "For C# alone, run this command in the folder that contains your `.csproj` file."
 
 [node name="Command" parent="Scroll/Margin/Column/Content/Cards/NuGet/Body" instance=ExtResource("9_codeview")]
 layout_mode = 2
@@ -223,7 +223,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Unpack the addon ZIP from the [latest release](https://github.com/outfox/tweens.gd/releases/latest) into your project root."
+Markdown = "1. Download `tweens.gd-<version>.zip` from the [latest release](https://github.com/outfox/tweens.gd/releases/latest).\n2. Extract the ZIP into the folder that contains `project.godot`."
 
 [node name="BuildGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 8)
@@ -233,7 +233,7 @@ mouse_filter = 2
 [node name="Build" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Build your project"
+text = "Set up your project"
 
 [node name="BuildCSharp" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -242,7 +242,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Build with Godot 4.7.2 .NET. There is no plugin to enable and no autoload to add."
+Markdown = "Build your project in Godot 4.7.2 .NET. You can use tweens.gd without enabling a plugin or adding an autoload."
 
 [node name="OneSource" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -255,7 +255,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/OneSource/Body"]
 layout_mode = 2
 theme_type_variation = &"CautionTitle"
-text = "Choose one C# source"
+text = "Avoid duplicate C# types"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/OneSource/Body"]
 layout_mode = 2
@@ -264,7 +264,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Installing both NuGet and the addon's C# sources creates duplicate types. For a mixed setup, [exclude the addon sources](/advanced-development/#using-nuget-together-with-the-gdscript-addon)."
+Markdown = "If you use NuGet for C# and the addon for GDScript, [exclude the addon's C# files from the build](/advanced-development/#using-nuget-together-with-the-gdscript-addon) so your project uses a single copy of each type."
 
 [node name="BuildGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -273,7 +273,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Keep `addons/tweens_gd/` whole: its scripts, native libraries, and licenses belong together. Its C# files can stay in a GDScript-only project."
+Markdown = "Check that `res://addons/tweens_gd/tweens.gd` exists. Keep the scripts, native libraries and licenses together. You can leave the C# files in a GDScript project."
 
 [node name="Web" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -286,7 +286,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Web/Body"]
 layout_mode = 2
 theme_type_variation = &"NoteTitle"
-text = "Exporting to the Web"
+text = "Web exports"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Web/Body"]
 layout_mode = 2
@@ -295,7 +295,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "To export your game to the Web, turn on **Extensions Support** in the export preset."
+Markdown = "For a web build, enable **Extensions Support** in the export preset."
 
 [node name="LicenseCSharp" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -304,7 +304,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The library is free and open source under the [MIT license](https://github.com/outfox/tweens.gd/blob/main/LICENSE). See [compatibility](/compatibility/) for validated engines and exports."
+Markdown = "See [compatibility](/compatibility/) for the Godot versions and export targets tested with tweens.gd. The library is free and open source under the [MIT license](https://github.com/outfox/tweens.gd/blob/main/LICENSE)."
 
 [node name="LicenseGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -313,7 +313,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The addon is free and open source under the [MIT license](https://github.com/outfox/tweens.gd/blob/main/LICENSE). See [compatibility](/compatibility/) for validated platforms."
+Markdown = "See [compatibility](/compatibility/) for the platforms tested with tweens.gd. The addon is free and open source under the [MIT license](https://github.com/outfox/tweens.gd/blob/main/LICENSE)."
 
 [node name="CheckGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 8)
@@ -323,7 +323,7 @@ mouse_filter = 2
 [node name="CheckTitle" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Check your install"
+text = "Test the installation"
 
 [node name="CheckText" type="RichTextLabel" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -332,7 +332,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Attach this script to any `Sprite2D` and run the scene. If the icon pops in, tweens.gd works."
+Markdown = "A tween changes a value over time. Here it scales the icon from zero to full size, briefly overshooting before it settles.\n\nTo test your project, attach this script to a `Sprite2D` with a texture and run the scene. The sprite should grow just like the icon here."
 
 [node name="SceneLink" parent="Scroll/Margin/Column/Content" instance=ExtResource("scene_link")]
 
@@ -389,7 +389,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 8
 focus_mode = 0
-text = "Check again"
+text = "Run check again"
 script = ExtResource("12_pillbutton")
 
 [node name="FooterGap" type="Control" parent="Scroll/Margin/Column/Content"]

@@ -57,7 +57,7 @@ text = "STEP 4 OF 5"
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Syntax & Sugar"
+text = "Ways to write a tween"
 
 [node name="Lead" type="RichTextLabel" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -67,7 +67,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "There's more than one way to tween a ferret. Two syntaxes, Structured and Convenient, cover four needs, and both take safe or sweet endpoints."
+Markdown = "Each pair of examples plays the same animation. Switch tabs to compare the code, then watch the two sprites move together."
 
 [node name="Needs" type="Container" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -87,13 +87,13 @@ theme_override_constants/separation = 6
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Needs/FireOnce/Body"]
 layout_mode = 2
 theme_type_variation = &"StepTitle"
-text = "Fire once"
+text = "One move"
 
 [node name="Text" type="Label" parent="Scroll/Margin/Column/Content/Needs/FireOnce/Body"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DoorHint"
-text = "Start a one-off motion."
+text = "Start the tween directly on the sprite."
 autowrap_mode = 3
 
 [node name="CSharp" type="Label" parent="Scroll/Margin/Column/Content/Needs/FireOnce/Body" groups=["csharp"]]
@@ -119,13 +119,13 @@ theme_override_constants/separation = 6
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Needs/EachTime/Body"]
 layout_mode = 2
 theme_type_variation = &"StepTitle"
-text = "Set values each time"
+text = "New destination"
 
 [node name="Text" type="Label" parent="Scroll/Margin/Column/Content/Needs/EachTime/Body"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DoorHint"
-text = "New values each call."
+text = "Pass the latest click position as the target."
 autowrap_mode = 3
 
 [node name="CSharp" type="Label" parent="Scroll/Margin/Column/Content/Needs/EachTime/Body" groups=["csharp"]]
@@ -151,13 +151,13 @@ theme_override_constants/separation = 6
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Needs/Targets/Body"]
 layout_mode = 2
 theme_type_variation = &"StepTitle"
-text = "Several targets"
+text = "Several sprites"
 
 [node name="Text" type="Label" parent="Scroll/Margin/Column/Content/Needs/Targets/Body"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DoorHint"
-text = "Start one motion on many nodes."
+text = "Play the same definition on each sprite."
 autowrap_mode = 3
 
 [node name="CSharp" type="Label" parent="Scroll/Margin/Column/Content/Needs/Targets/Body" groups=["csharp"]]
@@ -183,13 +183,13 @@ theme_override_constants/separation = 6
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Needs/Variations/Body"]
 layout_mode = 2
 theme_type_variation = &"StepTitle"
-text = "Small variations"
+text = "Different delays"
 
 [node name="Text" type="Label" parent="Scroll/Margin/Column/Content/Needs/Variations/Body"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DoorHint"
-text = "Vary a copy, such as its delay."
+text = "Change the delay on a copy of the definition."
 autowrap_mode = 3
 
 [node name="CSharp" type="Label" parent="Scroll/Margin/Column/Content/Needs/Variations/Body" groups=["csharp"]]
@@ -216,15 +216,15 @@ script = ExtResource("6_sugarsection")
 CSharpScene = ExtResource("3_syntaxsugar")
 GDScriptScene = ExtResource("4_syntax_sugar")
 LeftMethods = PackedStringArray("Structured", "FullyStructured")
-LeftLabels = PackedStringArray("Structured", "Fully Structured")
+LeftLabels = PackedStringArray("Copy with delay", "Set by name")
 RightMethods = PackedStringArray("Convenient")
-RightLabels = PackedStringArray("Convenient")
+RightLabels = PackedStringArray("One call")
 ShowTargets = true
 
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Section1"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Definitions: Structured vs. Convenient"
+text = "When to save a definition"
 
 [node name="Compare" type="Container" parent="Scroll/Margin/Column/Content/Section1"]
 layout_mode = 2
@@ -241,7 +241,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "**Structured** creates an immutable definition to reuse, or to vary with `with`."
+Markdown = "Save `arrive` to reuse the move. Use `with` to add a delay to a copy, or set `Delay` when you create the definition."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section1/Compare/Left" groups=["gdscript"]]
 layout_mode = 2
@@ -250,7 +250,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "**Structured** creates a definition to reuse, or to vary with `with_*()` copies."
+Markdown = "Save `arrive` to reuse the move. Use `with_delay()` to add a delay to a copy, or set `delay` on the definition itself."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section1/Compare/Left"]
 layout_mode = 2
@@ -279,7 +279,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "**Convenient** defines and starts a tween in one extension method call on the node."
+Markdown = "For a single move, pass the destination and timing directly to `sprite.TweenPosition()`."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section1/Compare/Right" groups=["gdscript"]]
 layout_mode = 2
@@ -288,7 +288,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "**Convenient** creates and starts a tween in one `Tweens.play()` expression."
+Markdown = "For a single move, create the definition inside `Tweens.play()`."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section1/Compare/Right"]
 layout_mode = 2
@@ -313,7 +313,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "One line is often enough. Structured definitions help once a game has many tweens, or several people working on it."
+Markdown = "Both sprites wait 0.1 seconds, then move for 0.6 seconds. The saved definition lets you use the same move again on another sprite."
 
 [node name="BelowGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section1/Compare/Right" groups=["gdscript"]]
 layout_mode = 2
@@ -322,7 +322,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "GDScript has helpers instead of node extensions, so both forms build a definition. Store it in a `var` to reuse it."
+Markdown = "Both sprites wait 0.1 seconds, then move for 0.6 seconds. In both examples `Tweens.position_2d()` creates the definition and `Tweens.play()` starts the tween."
 
 [node name="SceneLink" parent="Scroll/Margin/Column/Content/Section1" instance=ExtResource("scene_link")]
 
@@ -338,7 +338,7 @@ mouse_filter = 2
 [node name="LeftLane" type="Label" parent="Scroll/Margin/Column/Content/Section1/Stage/Chrome"]
 layout_mode = 0
 theme_type_variation = &"CaptionLabel"
-text = "Structured"
+text = "Saved definition"
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 212.0
@@ -347,7 +347,7 @@ offset_bottom = 28.0
 [node name="RightLane" type="Label" parent="Scroll/Margin/Column/Content/Section1/Stage/Chrome"]
 layout_mode = 1
 theme_type_variation = &"CaptionLabel"
-text = "Convenient"
+text = "One call"
 anchors_preset = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -368,7 +368,7 @@ script = ExtResource("6_sugarsection")
 CSharpScene = ExtResource("3_syntaxsugar")
 GDScriptScene = ExtResource("4_syntax_sugar")
 LeftMethods = PackedStringArray("SafeVector", "SafeTuple:csharp")
-LeftLabels = PackedStringArray("Explicit type", "Tuple")
+LeftLabels = PackedStringArray("Vector2", "Tuple")
 RightMethods = PackedStringArray("SweetArray")
 RightLabels = PackedStringArray("Array")
 ShowTargets = true
@@ -376,7 +376,7 @@ ShowTargets = true
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Section2"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Values: Safe vs. Sweet"
+text = "How to write the endpoint"
 
 [node name="Compare" type="Container" parent="Scroll/Margin/Column/Content/Section2"]
 layout_mode = 2
@@ -393,7 +393,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "A Godot value names the endpoint's type; a tuple leaves it out. The compiler checks both."
+Markdown = "Write the destination as a `Vector2` or a tuple. The compiler checks both forms."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section2/Compare/Left" groups=["gdscript"]]
 layout_mode = 2
@@ -402,7 +402,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "A Godot value states the endpoint's type explicitly."
+Markdown = "Use `Vector2` to specify the type of the destination explicitly."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section2/Compare/Left"]
 layout_mode = 2
@@ -431,7 +431,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Arrays are checked when the tween is created: a mismatched length throws `ArgumentException`."
+Markdown = "This 2D position needs two numbers. If the array has a different length, tweens.gd throws `ArgumentException` when you create the tween."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section2/Compare/Right" groups=["gdscript"]]
 layout_mode = 2
@@ -440,7 +440,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "An array of components is shorter, and the start converts it to the expected type."
+Markdown = "With an array, tweens.gd converts the two numbers to a `Vector2` when playback starts."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section2/Compare/Right"]
 layout_mode = 2
@@ -465,7 +465,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "An array of mismatched length rejects at start with `FAILED`."
+Markdown = "If the array has the wrong length, the tween ends immediately with `Tweens.Reason.FAILED`."
 
 [node name="SceneLink" parent="Scroll/Margin/Column/Content/Section2" instance=ExtResource("scene_link")]
 
@@ -481,7 +481,7 @@ mouse_filter = 2
 [node name="LeftLane" type="Label" parent="Scroll/Margin/Column/Content/Section2/Stage/Chrome"]
 layout_mode = 0
 theme_type_variation = &"CaptionLabel"
-text = "Safe"
+text = "(x, y)"
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 212.0
@@ -490,7 +490,7 @@ offset_bottom = 28.0
 [node name="RightLane" type="Label" parent="Scroll/Margin/Column/Content/Section2/Stage/Chrome"]
 layout_mode = 1
 theme_type_variation = &"CaptionLabel"
-text = "Sweet"
+text = "[x, y]"
 anchors_preset = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -506,7 +506,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "All three move to the same position. Constructors accept the same forms."
+Markdown = "The vector, tuple and array all describe the same point. You can also pass any of them to the `Tweens.Position2D` constructor."
 
 [node name="AfterGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section2" groups=["gdscript"]]
 layout_mode = 2
@@ -515,7 +515,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Both move to the same position. GDScript has no tuples or compile-time endpoint checks."
+Markdown = "Both forms move the sprite to the same point. GDScript checks the endpoint at runtime and has no tuple syntax."
 
 [node name="TableCSharp" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section2" groups=["csharp"]]
 layout_mode = 2
@@ -535,12 +535,12 @@ text = "Animate"
 [node name="Header1" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
 theme_type_variation = &"FieldLabel"
-text = "Shorter endpoint"
+text = "Example"
 
 [node name="Header2" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
 theme_type_variation = &"FieldLabel"
-text = "Checked"
+text = "Checked at"
 
 [node name="Cell00" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
@@ -560,7 +560,7 @@ Markdown = "`sprite.TweenScale(1.2, 0.2)`"
 [node name="Cell02" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
 theme_type_variation = &"DoorHint"
-text = "By the compiler"
+text = "Compile time"
 
 [node name="Cell10" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
@@ -580,7 +580,7 @@ Markdown = "`label.TweenModulate((1, 0.5, 0), 0.3)`"
 [node name="Cell12" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
 theme_type_variation = &"DoorHint"
-text = "By the compiler"
+text = "Compile time"
 
 [node name="Cell20" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
@@ -600,7 +600,7 @@ Markdown = "`label.TweenModulate(\"tomato\", 0.3)`"
 [node name="Cell22" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableCSharp/Grid"]
 layout_mode = 2
 theme_type_variation = &"DoorHint"
-text = "When the tween is created"
+text = "Tween creation"
 
 [node name="TableGDScript" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section2" groups=["gdscript"]]
 layout_mode = 2
@@ -620,7 +620,7 @@ text = "Animate"
 [node name="Header1" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableGDScript/Grid"]
 layout_mode = 2
 theme_type_variation = &"FieldLabel"
-text = "Sweet endpoint"
+text = "Example"
 
 [node name="Cell00" type="Label" parent="Scroll/Margin/Column/Content/Section2/TableGDScript/Grid"]
 layout_mode = 2
@@ -674,7 +674,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Three color components imply alpha 1. Numeric endpoints need no `f` suffix."
+Markdown = "With three color components, alpha defaults to 1 (fully opaque). You can omit the `f` suffix on numeric endpoints."
 
 [node name="NotesGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section2" groups=["gdscript"]]
 layout_mode = 2
@@ -683,7 +683,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Three color components imply alpha 1. Arrays also work with `with_from()`, `with_to()`, and `with_by()`. For `Tweens.value()`, supply real vectors or colors so their type is known."
+Markdown = "With three color components, alpha defaults to 1 (fully opaque). You can also pass arrays to `with_from()`, `with_to()` and `with_by()`.\n\nFor `Tweens.value()`, pass a vector or color directly so the helper knows its type."
 
 [node name="Gap3" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 12)
@@ -697,7 +697,7 @@ script = ExtResource("6_sugarsection")
 CSharpScene = ExtResource("3_syntaxsugar")
 GDScriptScene = ExtResource("4_syntax_sugar")
 LeftMethods = PackedStringArray("Clean")
-LeftLabels = PackedStringArray("Clean")
+LeftLabels = PackedStringArray("Named settings")
 RightMethods = PackedStringArray("Quick", "QuickCall")
 RightLabels = PackedStringArray("Definition", "One call")
 ShowTargets = true
@@ -705,7 +705,7 @@ ShowTargets = true
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Section3"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Easing and delay"
+text = "Set the easing and delay"
 
 [node name="IntroCSharp" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section3" groups=["csharp"]]
 layout_mode = 2
@@ -714,7 +714,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Arguments follow **endpoint, duration, ease, delay**. Times are seconds; C# also accepts `TimeSpan`."
+Markdown = "Both sprites wait 0.2 seconds, then slow down as they approach the target. Duration and delay are in seconds. C# also accepts `TimeSpan`."
 
 [node name="IntroGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section3" groups=["gdscript"]]
 layout_mode = 2
@@ -723,7 +723,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Arguments follow **endpoint, duration, ease, delay**. Times are seconds."
+Markdown = "Both sprites wait 0.2 seconds, then slow down as they approach the target. Duration and delay are in seconds."
 
 [node name="Compare" type="Container" parent="Scroll/Margin/Column/Content/Section3"]
 layout_mode = 2
@@ -740,7 +740,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "An initializer names every setting."
+Markdown = "Name each setting in the initializer. `Delay` sets the wait before the move begins."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section3/Compare/Left" groups=["gdscript"]]
 layout_mode = 2
@@ -749,7 +749,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Fields name every setting."
+Markdown = "Set each field by name. `delay` sets the wait before the move begins."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section3/Compare/Left"]
 layout_mode = 2
@@ -778,7 +778,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Arguments take the same settings in order."
+Markdown = "Pass the endpoint first, followed by duration, easing and delay."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section3/Compare/Right" groups=["gdscript"]]
 layout_mode = 2
@@ -787,7 +787,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Helper arguments take the same settings in order."
+Markdown = "Pass the endpoint first, followed by duration, easing and delay."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section3/Compare/Right"]
 layout_mode = 2
@@ -812,7 +812,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Constructors and convenient calls take the same arguments."
+Markdown = "Switch to **One call** to see how `TweenPosition` takes the same arguments in the same order."
 
 [node name="BelowGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section3/Compare/Right" groups=["gdscript"]]
 layout_mode = 2
@@ -821,7 +821,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "A helper takes the same arguments on its own or inside `Tweens.play()`."
+Markdown = "Switch to **One call** to see how the same arguments fit inside `Tweens.play()`."
 
 [node name="SceneLink" parent="Scroll/Margin/Column/Content/Section3" instance=ExtResource("scene_link")]
 
@@ -837,7 +837,7 @@ mouse_filter = 2
 [node name="LeftLane" type="Label" parent="Scroll/Margin/Column/Content/Section3/Stage/Chrome"]
 layout_mode = 0
 theme_type_variation = &"CaptionLabel"
-text = "Clean"
+text = "Named settings"
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 212.0
@@ -846,7 +846,7 @@ offset_bottom = 28.0
 [node name="RightLane" type="Label" parent="Scroll/Margin/Column/Content/Section3/Stage/Chrome"]
 layout_mode = 1
 theme_type_variation = &"CaptionLabel"
-text = "Quick"
+text = "Arguments in order"
 anchors_preset = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -867,15 +867,15 @@ script = ExtResource("6_sugarsection")
 CSharpScene = ExtResource("3_syntaxsugar")
 GDScriptScene = ExtResource("4_syntax_sugar")
 LeftMethods = PackedStringArray("StructuredOptions")
-LeftLabels = PackedStringArray("Structured")
+LeftLabels = PackedStringArray("Saved definition")
 RightMethods = PackedStringArray("ConvenientOptions")
-RightLabels = PackedStringArray("Convenient")
+RightLabels = PackedStringArray("One call")
 ShowTargets = false
 
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/Section4"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "More options"
+text = "Repeat a pulse"
 
 [node name="Compare" type="Container" parent="Scroll/Margin/Column/Content/Section4"]
 layout_mode = 2
@@ -892,7 +892,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Set any other option in an initializer, and vary a copy with `with`."
+Markdown = "`PingPong` makes the sprite grow and shrink back to its original size. Two repeats give you three pulses in all."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section4/Compare/Left" groups=["gdscript"]]
 layout_mode = 2
@@ -901,7 +901,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Set any other field on the definition, or vary a copy with `with_*()` to leave the original unchanged."
+Markdown = "`ping_pong` makes the sprite grow and shrink back to its original size. `with_repeats(2)` gives you three pulses in all."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section4/Compare/Left"]
 layout_mode = 2
@@ -930,7 +930,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Set any other option in a configure callback, which receives the definition before it starts."
+Markdown = "The callback sets `PingPong` and `Repeats` before `TweenScale` starts the tween."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Section4/Compare/Right" groups=["gdscript"]]
 layout_mode = 2
@@ -939,7 +939,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Chain `with_*()` copies on the helper inside the `Tweens.play()` call."
+Markdown = "Chain `with_ping_pong()` and `with_repeats(2)` to set both options before `Tweens.play()` starts the tween."
 
 [node name="Variants" type="PanelContainer" parent="Scroll/Margin/Column/Content/Section4/Compare/Right"]
 layout_mode = 2
@@ -971,7 +971,7 @@ mouse_filter = 2
 [node name="LeftLane" type="Label" parent="Scroll/Margin/Column/Content/Section4/Stage/Chrome"]
 layout_mode = 0
 theme_type_variation = &"CaptionLabel"
-text = "Structured"
+text = "Saved definition"
 offset_left = 12.0
 offset_top = 8.0
 offset_right = 212.0
@@ -980,7 +980,7 @@ offset_bottom = 28.0
 [node name="RightLane" type="Label" parent="Scroll/Margin/Column/Content/Section4/Stage/Chrome"]
 layout_mode = 1
 theme_type_variation = &"CaptionLabel"
-text = "Convenient"
+text = "One call"
 anchors_preset = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -997,7 +997,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Every snippet above is a method of `Lessons/SyntaxSugar/SyntaxSugar.cs`, run on the sprites of `SyntaxSugar.tscn`."
+Markdown = "Find the methods that animate these sprites in `Lessons/SyntaxSugar/SyntaxSugar.cs`."
 
 [node name="SceneGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -1007,7 +1007,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Every snippet above is a function of `Lessons/SyntaxSugar/syntax_sugar.gd`, run on the sprites of `syntax_sugar.tscn`."
+Markdown = "Find the functions that animate these sprites in `Lessons/SyntaxSugar/syntax_sugar.gd`."
 
 [node name="FooterGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 16)

@@ -104,7 +104,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Click anywhere on the stage. The line of code at the bottom sends the Godot icon there."
+Markdown = "A tween changes a value over time. Click anywhere on the stage to move the icon there. Watch the coordinates change in the code below."
 
 [node name="SceneLink" parent="Scroll/Margin/Column/Content" instance=ExtResource("scene_link")]
 
@@ -397,7 +397,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The call takes an endpoint, a duration in seconds, and an ease. The faint copies are a tenth of the duration apart, so they bunch up where the icon slows down."
+Markdown = "The endpoint is the destination. **Duration** sets the travel time in seconds. **Ease** controls how the speed changes.\n\nCompare **Linear** and **Back**. The faint icons mark equal time intervals, so smaller gaps mean slower movement. With **Back**, the icon passes the endpoint and then returns."
 
 [node name="AfterGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -406,7 +406,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The definition takes an endpoint, a duration in seconds, and an ease. The faint copies are a tenth of the duration apart, so they bunch up where the icon slows down."
+Markdown = "The endpoint is the destination. **Duration** sets the travel time in seconds. **Ease** controls how the speed changes.\n\nCompare **Linear** and **Back**. The faint icons mark equal time intervals, so smaller gaps mean slower movement. With **Back**, the icon passes the endpoint and then returns."
 
 [node name="SectionGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 8)
@@ -416,7 +416,7 @@ mouse_filter = 2
 [node name="ScriptingIt" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Scripting it"
+text = "Move a sprite in your own scene"
 
 [node name="Instructions" type="RichTextLabel" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -425,7 +425,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Create a 2D scene and drag `icon.svg` from the FileSystem dock into it. Attach this script to the new `Icon` node, then run the scene and click around."
+Markdown = "1. Create a 2D scene.\n2. Drag `icon.svg` from the FileSystem dock into the viewport.\n3. Attach this script to the new `Icon` sprite.\n4. Run the scene and click to move the sprite."
 
 [node name="Moves" type="Container" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -464,7 +464,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Catch the click.** Godot passes every mouse press that no UI control used to `_UnhandledInput`."
+Markdown = "`_UnhandledInput` receives clicks the UI leaves unhandled. The `if` checks for a press so releasing the button won't start another tween."
 
 [node name="Note2" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/CSharpNotes"]
 layout_mode = 2
@@ -487,7 +487,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Start the tween.** Move to the click in 1.2 seconds; `Out.Back` overshoots, then settles. The call returns at once and the tween plays over the next frames. C# needs `this.` to call an extension method on the node itself."
+Markdown = "`this.TweenPosition` starts moving the sprite toward `click.Position` and returns immediately. Use `this.` to call an extension method on the sprite itself."
 
 [node name="Note3" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/CSharpNotes"]
 layout_mode = 2
@@ -510,7 +510,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Tune it.** The panel above sets these properties, as the Inspector would."
+Markdown = "In the Inspector, set `Seconds` and `Spin`. To change the easing curve, set `Ease` in the script."
 
 [node name="GDScriptNotes" type="VBoxContainer" parent="Scroll/Margin/Column/Content/Moves" groups=["gdscript"]]
 layout_mode = 2
@@ -538,7 +538,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Catch the click.** Godot passes every mouse press that no UI control used to `_unhandled_input()`."
+Markdown = "`_unhandled_input()` receives clicks the UI leaves unhandled. The `if` checks for a press so releasing the button won't start another tween."
 
 [node name="Note2" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/GDScriptNotes"]
 layout_mode = 2
@@ -561,7 +561,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Start the tween.** `Tweens.position_2d()` describes the move to the click in 1.2 seconds; `Out.BACK` overshoots, then settles. `Tweens.play()` starts it and returns at once."
+Markdown = "`Tweens.position_2d()` defines a move to `event.position`. `Tweens.play()` starts the tween on `self` and returns immediately."
 
 [node name="Note3" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/GDScriptNotes"]
 layout_mode = 2
@@ -584,7 +584,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Tune it.** The panel above sets these variables, as the Inspector would."
+Markdown = "In the Inspector, set `seconds` and `spin`. To change the easing curve, set `easing` in the script."
 
 [node name="OthersCSharp" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -593,7 +593,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Other properties work the same way, such as `TweenScale`, `TweenRotation`, and `TweenModulate`. The [catalog](/csharp/nodes/) lists them all."
+Markdown = "Use `TweenScale` to resize the sprite or `TweenModulate` to change its tint. The [node catalog](/csharp/nodes/) lists more properties you can animate."
 
 [node name="OthersGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -602,7 +602,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Other properties work the same way, such as `Tweens.scale_2d()`, `Tweens.rotation_2d()`, and `Tweens.modulate()`. The [catalog](/gdscript/nodes/) lists them all."
+Markdown = "Use `Tweens.scale_2d()` to resize the sprite or `Tweens.modulate()` to change its tint. The [node catalog](/gdscript/nodes/) lists more properties you can animate."
 
 [node name="TryCSharp" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -615,7 +615,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/TryCSharp/Body"]
 layout_mode = 2
 theme_type_variation = &"NoteTitle"
-text = "Try it"
+text = "Try a faster bounce and a spin"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/TryCSharp/Body"]
 layout_mode = 2
@@ -624,7 +624,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "- Pick **Bounce**, or drag the duration down to 0.4 s.\n- Turn on **Spin too** for a second tween. Tweens of different properties play together, so the icon spins on its way."
+Markdown = "- Choose **Bounce** and watch the icon land. Compare durations of 1.2 s and 0.4 s.\n- Turn on **Spin too**. A second tween rotates the icon one full turn while the first moves it."
 
 [node name="TryGDScript" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -637,7 +637,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/TryGDScript/Body"]
 layout_mode = 2
 theme_type_variation = &"NoteTitle"
-text = "Try it"
+text = "Try a faster bounce and a spin"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/TryGDScript/Body"]
 layout_mode = 2
@@ -646,7 +646,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "- Pick **Bounce**, or drag the duration down to 0.4 s.\n- Turn on **Spin too** for a second tween. Tweens of different properties play together, so the icon spins on its way."
+Markdown = "- Choose **Bounce** and watch the icon land. Compare durations of 1.2 s and 0.4 s.\n- Turn on **Spin too**. A second tween rotates the icon one full turn while the first moves it."
 
 [node name="FooterGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 16)

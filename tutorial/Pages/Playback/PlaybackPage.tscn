@@ -63,7 +63,7 @@ text = "STEP 5 OF 5"
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Await Completion"
+text = "Control playback"
 
 [node name="Lead" type="RichTextLabel" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -73,7 +73,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Every start returns a handle. Await it, or pause and cancel the tween with it."
+Markdown = "Press **Start** and let the icon reach the end. Press **Start again**, then **Cancel** while the icon is moving. Compare the results next to `await`."
 
 [node name="SceneLink" parent="Scroll/Margin/Column/Content" instance=ExtResource("scene_link")]
 
@@ -191,7 +191,7 @@ mouse_filter = 2
 [node name="ScriptingIt" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "Scripting it"
+text = "Connect the playback buttons"
 
 [node name="Instructions" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -200,7 +200,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The buttons above call this script's methods. To build your own, attach it to a root `Node2D`, pick a `Sprite2D` for **Sprite**, and connect each button's `pressed` signal to its method."
+Markdown = "1. Attach this script to the root `Node2D` of a 2D scene.\n2. Add a `Sprite2D` with a texture near the left edge.\n3. Select the root and drag the `Sprite2D` into the **Sprite** field in the Inspector.\n4. Enter the destination coordinates in the **To** field.\n5. Add four buttons for **Start**, **Pause**, **Resume** and **Cancel**.\n6. Connect each button's `pressed` signal to the matching method, such as `Pause`.\n7. Run the scene and press **Start** before using the other buttons."
 
 [node name="InstructionsGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -209,7 +209,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "The buttons above call this script's functions. To build your own, attach it to a root `Node2D`, pick a `Sprite2D` for **Sprite**, and connect each button's `pressed` signal to its function."
+Markdown = "1. Attach this script to the root `Node2D` of a 2D scene.\n2. Add a `Sprite2D` with a texture near the left edge.\n3. Select the root and drag the `Sprite2D` into the **Sprite** field in the Inspector.\n4. Enter the destination coordinates in the **To** field.\n5. Add four buttons for **Start**, **Pause**, **Resume** and **Cancel**.\n6. Connect each button's `pressed` signal to the matching function, such as `pause()`.\n7. Run the scene and press **Start** before using the other buttons."
 
 [node name="Moves" type="Container" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -248,7 +248,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Keep the handle.** `TweenPosition` returns it at once, and `Start` keeps it in `movement`."
+Markdown = "`TweenPosition` returns a handle that controls this tween. `Start` saves it in `movement` so the other buttons can use it."
 
 [node name="Note2" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/CSharpNotes"]
 layout_mode = 2
@@ -271,7 +271,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Await the end.** `await movement.End` resumes once playback ends, with the reason: `Completed`, `Cancelled`, or `OwnerExited` when the scene closes first."
+Markdown = "`await movement.End` waits for the tween to end while the buttons stay active. The script then emits `Ended` with the reason, such as `Completed` or `Cancelled`."
 
 [node name="Note3" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/CSharpNotes"]
 layout_mode = 2
@@ -294,7 +294,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Control it.** `Pause` holds the current value until `Resume`. `Cancel` stops for good and keeps the latest value."
+Markdown = "`Pause` holds the sprite in place until `Resume` continues the move. `Cancel` ends the tween and leaves the sprite where it stopped."
 
 [node name="GDScriptNotes" type="VBoxContainer" parent="Scroll/Margin/Column/Content/Moves" groups=["gdscript"]]
 layout_mode = 2
@@ -322,7 +322,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Keep the handle.** `Tweens.play()` returns it at once, and `start()` keeps it in `movement`."
+Markdown = "`Tweens.play()` returns a handle that controls this tween. `start()` saves it in `movement` so the other buttons can use it."
 
 [node name="Note2" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/GDScriptNotes"]
 layout_mode = 2
@@ -345,7 +345,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Await the end.** `await movement.end` resumes once playback ends, with the reason: `COMPLETED`, `CANCELLED`, or `OWNER_EXITED` when the scene closes first."
+Markdown = "`await movement.end` waits for the tween to end while the buttons stay active. The script then emits `ended` with the reason, such as `COMPLETED` or `CANCELLED`."
 
 [node name="Note3" type="HBoxContainer" parent="Scroll/Margin/Column/Content/Moves/GDScriptNotes"]
 layout_mode = 2
@@ -368,7 +368,7 @@ scroll_active = false
 autowrap_mode = 3
 size_flags_horizontal = 3
 script = ExtResource("5_prose")
-Markdown = "**Control it.** `pause()` holds the current value until `resume()`. `cancel()` stops for good and keeps the latest value."
+Markdown = "`pause()` holds the sprite in place until `resume()` continues the move. `cancel()` ends the tween and leaves the sprite where it stopped."
 
 [node name="CancelCSharp" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -377,7 +377,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Without handles, `sprite.CancelTweens()` stops every tween the node owns."
+Markdown = "To stop all the tweens the sprite owns, call `sprite.CancelTweens()`. You don't need their handles."
 
 [node name="CancelGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -386,7 +386,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Without handles, `Tweens.cancel_tweens(sprite)` stops every tween the node owns."
+Markdown = "To stop all the tweens the sprite owns, call `Tweens.cancel_tweens(sprite)`. You don't need their handles."
 
 [node name="ReactGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 8)
@@ -396,7 +396,7 @@ mouse_filter = 2
 [node name="ReactTitle" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SectionLabel"
-text = "React to the end"
+text = "Run code when the sprite arrives"
 
 [node name="Compare" type="Container" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -413,7 +413,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "`End` resumes however playback ended, so check the reason when the next step needs an arrival."
+Markdown = "`await` also resumes on cancellation or when the sprite leaves the scene tree. Check for `Reason.Completed` first."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Compare/Left" groups=["gdscript"]]
 layout_mode = 2
@@ -422,7 +422,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "`end` resumes however playback ended, so check the reason when the next step needs an arrival."
+Markdown = "`await` also resumes on cancellation or when the sprite leaves the scene tree. Check for `Tweens.Reason.COMPLETED` first."
 
 [node name="Await" parent="Scroll/Margin/Column/Content/Compare/Left" instance=ExtResource("6_codeview")]
 layout_mode = 2
@@ -444,7 +444,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "For a small reaction, a callback on the definition will do. `OnEnd` runs only on natural completion."
+Markdown = "For a callback that runs only when the tween finishes normally, set `OnEnd` on the definition."
 
 [node name="AboveGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content/Compare/Right" groups=["gdscript"]]
 layout_mode = 2
@@ -453,7 +453,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "For a small reaction, a callback on the definition will do. `on_end` runs only on natural completion."
+Markdown = "For a callback that runs only when the tween finishes normally, use `with_on_end()` on the definition."
 
 [node name="Callbacks" parent="Scroll/Margin/Column/Content/Compare/Right" instance=ExtResource("6_codeview")]
 layout_mode = 2
@@ -471,7 +471,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "`OnFinally` also runs when playback stops early or fails; [callback order](/csharp/api/callbacks/#callback-order) shows the whole lifecycle."
+Markdown = "Use `OnFinally` if the callback should also run when playback stops early or fails. See [callback order](/csharp/api/callbacks/#callback-order) for details."
 
 [node name="FinallyGDScript" type="RichTextLabel" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -480,7 +480,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "`on_finally` also runs when playback stops early or fails; [callback order](/gdscript/api/callbacks/#callback-order) shows the whole lifecycle."
+Markdown = "Use `on_finally` if the callback should also run when playback stops early or fails. See [callback order](/gdscript/api/callbacks/#callback-order) for details."
 
 [node name="ThreadCSharp" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["csharp"]]
 layout_mode = 2
@@ -493,7 +493,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/ThreadCSharp/Body"]
 layout_mode = 2
 theme_type_variation = &"CautionTitle"
-text = "Await on Godot’s main thread"
+text = "Keep Godot's main thread free"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/ThreadCSharp/Body"]
 layout_mode = 2
@@ -502,7 +502,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "An exception in an ease, setter, or callback faults playback, and awaiting `End` throws it; catch it in `async void` methods such as `_Ready`. Never block on `End` with `.Wait()` or `.Result`."
+Markdown = "Use `await movement.End` on the main thread. Blocking with `.Wait()` or `.Result` can prevent the tween from finishing.\n\nIf an easing function, setter or callback throws an exception, `await` rethrows it. Catch exceptions inside `async void` methods such as `Start`."
 
 [node name="AwaitProperty" type="PanelContainer" parent="Scroll/Margin/Column/Content" groups=["gdscript"]]
 layout_mode = 2
@@ -515,7 +515,7 @@ theme_override_constants/separation = 8
 [node name="Title" type="Label" parent="Scroll/Margin/Column/Content/AwaitProperty/Body"]
 layout_mode = 2
 theme_type_variation = &"CautionTitle"
-text = "Await the property itself"
+text = "Await the end property"
 
 [node name="Text" type="RichTextLabel" parent="Scroll/Margin/Column/Content/AwaitProperty/Body"]
 layout_mode = 2
@@ -524,7 +524,7 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 script = ExtResource("5_prose")
-Markdown = "Write `await movement.end`, which also works after the end. A cached `ended` signal doesn't replay, so a later wait on it never resumes. A detected failure ends with `Tweens.Reason.FAILED`, and `movement.error` holds the message."
+Markdown = "`await movement.end` gives you the result even after the tween ends. If you save the `ended` signal and await it after it fires, your code will wait indefinitely.\n\nIf the result is `Tweens.Reason.FAILED`, read `movement.error` for the cause."
 
 [node name="MoreGap" type="Control" parent="Scroll/Margin/Column/Content"]
 custom_minimum_size = Vector2(0, 4)
@@ -534,7 +534,7 @@ mouse_filter = 2
 [node name="More" type="Label" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
 theme_type_variation = &"SubsectionLabel"
-text = "Would you like to know more?"
+text = "Related guides"
 
 [node name="Cards" type="Container" parent="Scroll/Margin/Column/Content"]
 layout_mode = 2
@@ -544,13 +544,13 @@ MinColumnWidth = 300.0
 [node name="Cancellation" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("12_linkcard")]
 layout_mode = 2
 Title = "Cancellation"
-Description = "Stop tweens early and guard a sequence."
+Description = "Check why a tween stopped before starting the next one."
 Path = "/{lang}/cancellation/"
 
 [node name="Sequences" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("12_linkcard")]
 layout_mode = 2
 Title = "Sequences"
-Description = "Link motions or play them together."
+Description = "Play tweens together or one after another."
 Path = "/{lang}/sequences/"
 
 [node name="Easings" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("12_linkcard")]
@@ -562,7 +562,7 @@ Path = "/easings/"
 [node name="Catalog" parent="Scroll/Margin/Column/Content/Cards" instance=ExtResource("12_linkcard")]
 layout_mode = 2
 Title = "Catalog"
-Description = "Choose what to animate next."
+Description = "Find properties you can animate on each node."
 Path = "/{lang}/nodes/"
 
 [node name="FooterGap" type="Control" parent="Scroll/Margin/Column/Content"]

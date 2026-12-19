@@ -58,7 +58,8 @@ public partial class InstallPage : Page
         var current = wait = this.TweenFloat(0, 0.8);
         if (await current.End != Reason.Completed)
             return;
-        Row("Lesson scene", "The icon popped in", icon.Scale.IsEqualApprox(Vector2.One));
+        var fullSize = icon.Scale.IsEqualApprox(Vector2.One);
+        Row("Tutorial scene", fullSize ? "Icon at full size" : "Icon did not reach full size", fullSize);
     }
 
     private void Row(string title, string detail, bool ok)
