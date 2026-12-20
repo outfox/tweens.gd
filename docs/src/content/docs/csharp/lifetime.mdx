@@ -27,7 +27,7 @@ The node whose lifetime ends playback. A node tween's owner is its target.
 
 ## Nodes
 
-Start a tween once its node is in the tree, in `_Ready` or later; starting outside the tree throws. Removing or reparenting the node ends its tweens.
+Start a tween once its node is in the tree, in `_Ready` or later. Starting outside the tree throws. Removing or reparenting the node ends its tweens.
 
 `node.CancelTweens(includeChildren: true)` cancels a whole branch. It reaches automatic playback, not [manual schedulers](/csharp/api/scheduler/).
 

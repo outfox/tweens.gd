@@ -36,13 +36,30 @@ Tweens.animate(sprite, flight)
 
 Stops are numeric percentages from 0 through 100, including fractional values. Unset channels contribute no key at that stop. Each channel captures a missing zero-percent value when playback activates, before its delay. A missing final key holds the channel's last value to 100 percent. Definitions copy their input data and can be played concurrently. Configure `flight.options` before starting; each play snapshots those settings.
 
-Explicit paths can be dictionary keys, such as `50: {"position:x": 120}`. In sparse frames, `"interpolation"` is reserved for the arriving mode; use the channel-array form to animate a property with that name. Paths stay on the target and its value components. A whole value and one of its components cannot appear in the same definition. Rotation, rotation-degrees, and quaternion channels are mutually exclusive. The aliases `x`, `y`, `z`, and `alpha` address `position:x`, `position:y`, `position:z`, and `modulate:a`.
+Explicit paths can be dictionary keys, such as `50: {"position:x": 120}`.
+
+- Paths stay on the target and its value components.
+- A whole value and one of its components cannot appear in the same definition.
+- Rotation, rotation-degrees, and quaternion channels are mutually exclusive.
+- In sparse frames, `"interpolation"` is reserved for the arriving mode; use the channel-array form to animate a property with that name.
+- The aliases `x`, `y`, `z`, and `alpha` address `position:x`, `position:y`, `position:z`, and `modulate:a`.
 
 ## Segment interpolation
 
-`Tweens.Interpolation.SMOOTH` is the default: a limited modified-Akima cubic that stays between adjacent key values in each working component. `LINEAR` connects keys directly; `STEP` holds until the next key. Interpolation constants use distinct values from easing constants; `Tweens.Ease.LINEAR` selects a linear segment. An easing such as `Out.QUAD` creates an eased linear segment. An arriving-key override applies only to channels present at that key. Zero-percent keys cannot specify an arriving interpolation.
+- `Tweens.Interpolation.SMOOTH` is the default: a limited modified-Akima cubic that stays between adjacent key values in each working component.
+- `LINEAR` connects keys directly.
+- `STEP` holds until the next key.
+- Interpolation constants use distinct values from easing constants; `Tweens.Ease.LINEAR` selects a linear segment.
+- An easing such as `Out.QUAD` creates an eased linear segment.
 
-The definition's `options.ease` controls progress over the whole animation. Segment interpolation then samples that progress, including reverse and nonmonotonic playback. Overshoot extrapolates endpoint tangents for non-step segments; step segments and implicit final holds retain their endpoint value. Quaternion channels use normalized shortest-arc spherical interpolation; Smooth uses the same spherical segment as Linear. Quaternion squared lengths must be finite and nonzero. Integer channels preserve 64-bit keys exactly at their stops; intermediate samples round double-precision working values to the nearest integer, with ties away from zero and saturation at Int64 limits. Progress scaled to percent must remain finite.
+An arriving-key override applies only to channels present at that key. Zero-percent keys cannot specify an arriving interpolation.
+
+The definition's `options.ease` controls progress over the whole animation. Segment interpolation then samples that progress, including reverse and nonmonotonic playback.
+
+- Overshoot extrapolates endpoint tangents for non-step segments. Step segments and implicit final holds retain their endpoint value.
+- Quaternion channels use normalized shortest-arc spherical interpolation; Smooth uses the same spherical segment as Linear. Quaternion squared lengths must be finite and nonzero.
+- Integer channels preserve 64-bit keys exactly at their stops. Intermediate samples round double-precision working values to the nearest integer, with ties away from zero and saturation at Int64 limits.
+- Progress scaled to percent must remain finite.
 
 ## Color policy
 
@@ -56,7 +73,11 @@ fade.alpha_mode = Tweens.AlphaMode.PREMULTIPLIED
 Tweens.play(sprite, fade)
 ```
 
-Choose `Tweens.ColorSpace.SRGB` or `Tweens.ColorSpace.LINEAR_RGB` for another interpolation space, and `Tweens.AlphaMode.STRAIGHT` for independent RGB and alpha interpolation. Set `Tweens.ColorEncoding.LINEAR_RGB` only when the API receiving your values expects linear RGB. Keyframes take these policies through `flight.options`. RGB is not clamped to the display gamut. Smooth's bound applies to working coordinates, not the decoded RGB gamut. Alpha-only channels interpolate as scalars; relative color offsets and factors use RGBA components.
+- Choose `Tweens.ColorSpace.SRGB` or `Tweens.ColorSpace.LINEAR_RGB` for another interpolation space, and `Tweens.AlphaMode.STRAIGHT` for independent RGB and alpha interpolation.
+- Set `Tweens.ColorEncoding.LINEAR_RGB` only when the API receiving your values expects linear RGB.
+- Keyframes take these policies through `flight.options`.
+- RGB is not clamped to the display gamut. Smooth's bound applies to working coordinates, not the decoded RGB gamut.
+- Alpha-only channels interpolate as scalars. Relative color offsets and factors use RGBA components.
 
 GDScript definitions expose color settings dynamically; they affect built-in whole-color interpolation. In C#, whole-color definitions, including specialized shader and custom-property definitions, expose these settings directly. Generic C# definitions retain overrides through `Options`.
 
@@ -85,4 +106,7 @@ GDScript keeps timing and color settings on its definition object. C# also provi
 
 `flight.play_on(scheduler, sprite)` supports a manually driven scheduler. Timing, delay, repeats, ping-pong, fill, easing, ownership, and cancellation use the ordinary tween runtime. All channel bindings are checked before enrolling the batch. A failed or cancelled member cancels its siblings through the returned group. `flight.validate()` reports definition errors; manual starts return a failed group on invalid bindings, and automatic starts also report an engine error.
 
-Definitions own arrays and prepared native curves; creating a definition allocates. The first binding prepares curves for the target value types and color policy. Explicit curves are reused; missing starts prepare independent curves per play. Native curve sampling uses value storage. Starting a batch still creates ordinary playback handles and a group. Mixing, additive composition, and momentum handoff are outside this API.
+- Definitions own arrays and prepared native curves; creating a definition allocates.
+- The first binding prepares curves for the target value types and color policy. Explicit curves are reused; missing starts prepare independent curves per play.
+- Native curve sampling uses value storage. Starting a batch still creates ordinary playback handles and a group.
+- Mixing, additive composition, and momentum handoff are outside this API.

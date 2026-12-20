@@ -27,7 +27,7 @@ The node whose lifetime ends playback. A node tween's owner is its target.
 
 ## Nodes
 
-Start a tween once its node is in the tree, in `_ready()` or later; starting outside the tree logs an error and returns a `FAILED` handle. Removing or reparenting the node ends its tweens.
+Start a tween once its node is in the tree, in `_ready()` or later. Starting outside the tree logs an error and returns a `FAILED` handle. Removing or reparenting the node ends its tweens.
 
 `Tweens.cancel_tweens(node, true)` cancels a whole branch. It reaches automatic playback, not [manual schedulers](/gdscript/api/scheduler/).
 
